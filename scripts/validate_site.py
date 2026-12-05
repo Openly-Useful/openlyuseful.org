@@ -257,8 +257,7 @@ def main() -> None:
     for name, public_html in public_footer_files.items():
         assert "OpenlyUseful.com: Studio" in public_html, name
         assert "OpenlyUseful.org: Open Source + publisher" in public_html, name
-        assert "Planned legal entity: Openly Useful LLC" in public_html, name
-        assert "formation-pending" in public_html, name
+        assert "Openly Useful LLC" in public_html, name
         footer_parser = LandingPageParser()
         footer_parser.feed(public_html)
         assert publisher_urls.issubset(footer_parser.links), name
@@ -278,9 +277,10 @@ def main() -> None:
         assert policy_parser.title == expected_title, name
         assert policy_parser.canonical == expected_canonical, name
         assert "Openly Useful LLC" in policy_html, name
-        assert "formation-pending" in policy_html, name
         assert publisher_urls.issubset(policy_parser.links), name
         formation_aware_files[name] = policy_html
+
+    assert "LLC formed" in formation_aware_files["publisher/index.html"]
 
     support_html = formation_aware_files["support.html"]
     assert "mailto:hello@openlyuseful.org?subject=SUPPORT" in support_html
@@ -303,8 +303,8 @@ def main() -> None:
     assert publisher["authorityManifest"] == "https://openlyuseful.org/publisher/manifest.json"
     assert publisher["legal"] == {
         "plannedName": "Openly Useful LLC",
-        "activeName": None,
-        "status": "formation-pending",
+        "activeName": "Openly Useful LLC",
+        "status": "active",
         "currentOperator": {
             "type": "founder-individual",
             "displayName": "Founder of Openly Useful",
@@ -350,9 +350,8 @@ def main() -> None:
     assert "governed editable publisher source" in publisher["artifactPolicy"]["authorityEndpoint"]
     assert "sourceOfTruth" not in publisher["artifactPolicy"]
     assert "derive publisher identity" in publisher["artifactPolicy"]["derivation"]
-    assert "must not be represented as formed" in publisher["artifactPolicy"]["activation"]
-    assert "founder-operated" in publisher["artifactPolicy"]["activation"]
-    assert "does not require a transfer of RunGlance ownership" in publisher["artifactPolicy"]["activation"]
+    assert "The founder currently operates Openly Useful" in publisher["artifactPolicy"]["activation"]
+    assert "RunGlance is founder-owned" in publisher["artifactPolicy"]["activation"]
     assert "ownership verification" not in publisher["artifactPolicy"]["activation"]
 
     mcp_registry_auth = (ROOT / ".well-known/mcp-registry-auth").read_text(encoding="utf-8").strip()
@@ -370,8 +369,8 @@ def main() -> None:
     }
     for name, public_text in formation_aware_files.items():
         lowered = public_text.lower()
-        if "openly useful llc" in lowered:
-            assert "formation-pending" in lowered, name
+        assert "formation-pending" not in lowered, name
+        assert "planned legal entity" not in lowered, name
         assert "ownership verification" not in lowered, name
         for claim in forbidden_active_claims:
             assert claim not in lowered, f"{name}: premature legal-entity claim: {claim}"
