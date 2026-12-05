@@ -11,7 +11,7 @@ The domain endings reinforce the distinction, but each page also states its role
 
 ## Publisher and legal-entity model
 
-Openly Useful uses one canonical publisher identity across both domains and across skills, MCP servers, packages, and provider listings. **Openly Useful** is the public display name. **Openly Useful LLC** is the planned legal entity; its current status is **`formation-pending`**. The planned entity must not be described as formed, active, or the current legal publisher or operator until formation and required publisher verification are complete.
+Openly Useful uses one canonical publisher identity across both domains and across skills, MCP servers, packages, and provider listings. **Openly Useful** is the public display name. **Openly Useful LLC** is the legal entity. The founder is the current operator. Provider authentication, namespace verification, and review apply to provider publishing.
 
 [`OpenlyUseful.org/publisher`](https://openlyuseful.org/publisher) is the human-readable publisher record, and [`publisher/manifest.json`](publisher/manifest.json) is its published machine-readable authority endpoint. The public manifest is projected from the governed editable publisher source; it is not a separately maintained second source of truth. Provider-specific artifacts may adapt packaging, but must derive publisher identity, domains, contacts, policy URLs, and namespaces from that authority endpoint.
 
