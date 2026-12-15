@@ -234,7 +234,7 @@ def main() -> None:
     assert studio_parser.title == "Openly Useful Studio — Practical software, thoughtfully made."
     assert "Practical software." in studio_html
     assert "Thoughtfully made." in studio_html
-    assert {"top", "work", "capabilities", "about"}.issubset(studio_parser.ids)
+    assert {"top", "work", "gloat", "capabilities", "about"}.issubset(studio_parser.ids)
     assert "https://openlyuseful.org" in studio_parser.links
     assert "https://gloatroom.com" in studio_parser.links
     assert "mailto:hello@openlyuseful.org?subject=STUDIO" in studio_parser.links
