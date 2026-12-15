@@ -211,6 +211,9 @@ def main() -> None:
     assert "mailto:hello@openlyuseful.org" in parser.links
     assert "https://openlyuseful.org/brand/open-source/openly-useful-open-source-open-graph-1200x630.png" in html
     assert "https://citewire.org" in parser.links
+    assert "ui-refs" in parser.ids, "Missing target for the UI Refs publisher link"
+    assert "https://uirefs.com/" in parser.links
+    assert "https://uirefs.com/?journey=journal-setup" in parser.links
     assert "Attribution-first MCP infrastructure" in html
     assert "CiteWire" in html
     assert "https://openlyuseful.com" in parser.links
@@ -283,6 +286,10 @@ def main() -> None:
     assert "LLC formed" in formation_aware_files["publisher/index.html"]
 
     support_html = formation_aware_files["support.html"]
+    support = LandingPageParser()
+    support.feed(support_html)
+    assert "ui-refs" in support.ids, "Missing target for UI Refs support links"
+    assert {"https://uirefs.com/", "https://uirefs.com/privacy"}.issubset(support.links)
     assert "mailto:hello@openlyuseful.org?subject=SUPPORT" in support_html
     assert "mailto:hello@openlyuseful.org?subject=SECURITY" in support_html
     assert 'href="/security"' in support_html

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 120" width="430" height="120"><title>UI Refs</title>
+  <svg x="0" y="0" width="120" height="120" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#FAF3E3">
+  <title>UI Refs</title>
+  <rect width="512" height="512" rx="116" fill="#004B60"/>
+  <rect x="71" y="98" width="291" height="239" rx="40"/>
+  <rect x="97" y="130" width="299" height="244" rx="40" fill="#FF6554"/>
+  <rect x="122" y="162" width="319" height="251" rx="40"/>
+  <g fill="#004B60">
+    <rect x="150" y="204" width="80" height="169" rx="17"/>
+    <rect x="242" y="204" width="171" height="169" rx="17"/>
+  </g>
+  <path d="M175 242h32m-32 44h32m-32 43h32" fill="none" stroke="#FAF3E3" stroke-width="20" stroke-linecap="round"/>
+</svg>
+  <g transform="translate(138 28)"><g fill="#FAF3E3" fill-rule="evenodd">
+  <path d="M0 0H16V39Q16 51 28 51T40 39V0H56V39Q56 65 28 65T0 39Z"/>
+  <path d="M65 0H81V64H65Z"/>
+  <path d="M105 0H134C151 0 159 7 159 21Q159 35 146 40L162 64H143L130 43H121V64H105ZM121 13V30H133Q143 30 143 21.5T133 13Z"/>
+  <path d="M210 44H177Q178 54 188 54Q194 54 196 50H210Q206 65 187 65C172 65 162 55 162 40S172 15 187 15Q212 15 210 44ZM177 35H196Q195 26 187 26Q179 26 177 35Z"/>
+  <path d="M219 64V28H212V16H219V14Q219 -3 243 -1V11Q233 10 234 16H243V28H234V64Z"/>
+  <path d="M274 31Q273 25 266 25Q260 25 260 29Q260 32 270 34Q289 37 289 49Q289 65 266 65Q244 65 244 48H258Q259 54 267 54Q274 54 274 50Q274 47 264 45Q245 42 245 30Q245 15 267 15Q287 15 288 31Z"/>
+</g></g></svg>

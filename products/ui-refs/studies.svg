@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" fill="none">
+  <title>Stacked interface studies</title>
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#004B60" opacity=".42"/>
+    </pattern>
+    <clipPath id="plot"><rect x="15" y="33" width="133" height="61" rx="5"/></clipPath>
+  </defs>
+  <g transform="translate(27 34) rotate(-12 80 54)">
+    <rect width="164" height="108" rx="11" fill="#FAF3E3" stroke="#004B60" stroke-width="2"/>
+    <rect x="10" y="10" width="144" height="88" fill="url(#dots)"/>
+    <path d="M15 26h32M15 34h21" stroke="#004B60" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(90 27)">
+    <rect width="164" height="108" rx="11" fill="#FF6554" stroke="#004B60" stroke-width="2"/>
+    <path d="M17 18h46M17 26h26" stroke="#004B60" stroke-width="3" stroke-linecap="round"/>
+    <g stroke="#004B60" stroke-width="1.5">
+      <path d="M16 45h37M16 56h37M16 67h37M16 78h37M16 89h37"/>
+    </g>
+  </g>
+  <g transform="translate(159 24) rotate(11 82 54)">
+    <rect width="164" height="108" rx="11" fill="#004B60" stroke="#FAF3E3" stroke-width="2"/>
+    <path d="M16 17h47m-47 7h25" stroke="#FAF3E3" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="144" cy="19" r="4.2" fill="#FF6554"/>
+    <g clip-path="url(#plot)">
+      <rect x="15" y="33" width="133" height="61" fill="#FAF3E3"/>
+      <circle cx="112" cy="54" r="12" fill="#FF6554"/>
+      <path d="M15 72Q29 46 57 66T101 72T154 60V97H15Z" fill="#004B60"/>
+      <g stroke="#FAF3E3" stroke-width="1.55">
+        <path id="wave" d="M15 78Q29 52 57 72T101 78T154 66"/>
+        <use href="#wave" y="6"/><use href="#wave" y="12"/><use href="#wave" y="18"/><use href="#wave" y="24"/><use href="#wave" y="30"/>
+      </g>
+    </g>
+  </g>
+</svg>
