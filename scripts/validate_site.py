@@ -236,6 +236,11 @@ def main() -> None:
     assert "Thoughtfully made." in studio_html
     assert {"top", "work", "gloat", "capabilities", "about"}.issubset(studio_parser.ids)
     assert "https://openlyuseful.org" in studio_parser.links
+    assert "<h1>Gloat</h1>" in studio_html
+    assert "flagship product" in studio_html.lower()
+    assert "https://gloat.one" in studio_parser.links
+    assert "#gloat" in studio_parser.links
+    assert "transfer of operations from Karaya Group" in studio_html
     assert "https://gloatroom.com" in studio_parser.links
     assert "mailto:hello@openlyuseful.org?subject=STUDIO" in studio_parser.links
     assert "hello@openlyuseful.com" not in studio_html
