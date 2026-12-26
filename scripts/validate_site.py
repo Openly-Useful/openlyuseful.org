@@ -20,6 +20,8 @@ class LandingPageParser(HTMLParser):
         self.in_title = False
         self.ids: set[str] = set()
         self.links: list[str] = []
+        self.primary_actions: list[str] = []
+        self.public_text: list[str] = []
         self.canonical = ""
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -30,6 +32,12 @@ class LandingPageParser(HTMLParser):
             self.ids.add(values["id"] or "")
         if tag == "a" and values.get("href"):
             self.links.append(values["href"] or "")
+            if "studio-button-light" in (values.get("class") or "").split():
+                self.primary_actions.append(values["href"] or "")
+        if tag == "meta" and (values.get("name") or values.get("property")) in {
+            "description", "og:description", "twitter:description"
+        }:
+            self.public_text.append(values.get("content") or "")
         if tag == "link" and values.get("rel") == "canonical":
             self.canonical = values.get("href") or ""
 
@@ -38,6 +46,7 @@ class LandingPageParser(HTMLParser):
             self.in_title = False
 
     def handle_data(self, data: str) -> None:
+        self.public_text.append(data)
         if self.in_title:
             self.title += data
 
@@ -198,12 +207,18 @@ def main() -> None:
     assert {"top", "projects", "principles", "about"}.issubset(parser.ids)
     assert "https://github.com/openly-useful" in [link.lower() for link in parser.links]
     assert "https://github.com/openly-useful/skill-feedback-engine" in [link.lower() for link in parser.links]
-    assert "StatusGlance / Readiness" in html
-    assert "RunGlance" in html
+    assert html.count("<h3>StatusGlance") == 1
+    assert "Readiness" in html and "Runs" in html
     assert "Linear Project Skills" in html
     assert "Operations Pulse" in html
+    projects = html.split('id="projects"', 1)[1].split('</section>', 1)[0]
+    project_links = LandingPageParser()
+    project_links.feed(projects)
+    assert all(link.rstrip("/").lower() != "https://github.com/openly-useful" for link in project_links.links)
     assert "https://github.com/openly-useful/project-status" in [link.lower() for link in parser.links]
-    assert "https://github.com/openly-useful/project-status/releases/tag/v1.3.0" in [link.lower() for link in parser.links]
+    assert [link.lower() for link in parser.links if "/project-status/releases/" in link.lower()] == [
+        "https://github.com/openly-useful/project-status/releases/tag/v1.4.0"
+    ]
     assert "https://github.com/openly-useful/linear-project-skills" in [link.lower() for link in parser.links]
     assert "https://github.com/openly-useful/operations-pulse" in [link.lower() for link in parser.links]
     assert "Agent Workflow Swarms" in html
@@ -241,7 +256,14 @@ def main() -> None:
     assert "https://gloat.one" in studio_parser.links
     assert "#gloat" in studio_parser.links
     assert "transfer of operations from Karaya Group" in studio_html
-    assert "https://gloatroom.com" in studio_parser.links
+    assert studio_parser.primary_actions == [
+        "https://gloatroom.com/demo?utm_source=openlyuseful&utm_medium=referral&utm_campaign=commissioners"
+    ]
+    assert "The game ends. Your league doesn’t." in studio_parser.public_text
+    assert all("gloatroom" not in text.lower() for text in studio_parser.public_text)
+    assert "https://www.linkedin.com/company/gloat/" in studio_parser.links
+    for page in (parser, studio_parser):
+        assert "https://www.linkedin.com/company/openlyuseful/" in page.links
     assert "mailto:hello@openlyuseful.org?subject=STUDIO" in studio_parser.links
     assert "hello@openlyuseful.com" not in studio_html
     assert "https://openlyuseful.com/brand/studio/openly-useful-studio-open-graph-1200x630.png" in studio_html
