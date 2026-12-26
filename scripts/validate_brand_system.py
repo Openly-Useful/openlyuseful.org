@@ -115,10 +115,10 @@ def validate_brand_system() -> None:
     stacked = assets["stackedLockup"]
 
     home = read("open-source.html")
-    assert lockup_count(home) == 3
+    assert lockup_count(home) == 2
     assert home.count(horizontal) == 1
     assert home.count(horizontal_reverse) == 1
-    assert home.count(stacked) == 1
+    assert home.count(stacked) == 0
     assert home.count(monitorfolk) == 1
 
     studio = read("studio.html")

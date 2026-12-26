@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Openly Useful Open Source — Useful things, openly made.</title>
-  <meta name="description" content="Open-source tools from Openly Useful—projects, documentation, and community work people can inspect, adapt, and improve.">
+  <meta name="description" content="CiteWire by Openly Useful. Attribution-first MCP infrastructure for news and research. Browse project guides, developer packages and source code.">
   <link rel="canonical" href="https://openlyuseful.org">
   <link rel="icon" href="/brand/ou-profile-mark-v1.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon-v1.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#f7f3e9">
-  <meta property="og:title" content="Openly Useful Open Source">
-  <meta property="og:description" content="Open-source tools for everyone. Useful things, openly made.">
+  <meta property="og:title" content="CiteWire · Openly Useful Open Source">
+  <meta property="og:description" content="Keep the source attached. Explore CiteWire and the open-source projects from Openly Useful.">
   <meta property="og:url" content="https://openlyuseful.org">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://openlyuseful.org/brand/open-source/openly-useful-open-source-open-graph-1200x630.png">
@@ -19,62 +19,130 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Openly Useful Open Source in the canonical Open Monitor identity on a Shell background">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Openly Useful Open Source">
-  <meta name="twitter:description" content="Open-source tools for everyone. Useful things, openly made.">
+  <meta name="twitter:title" content="CiteWire · Openly Useful Open Source">
+  <meta name="twitter:description" content="Keep the source attached. Explore CiteWire and the open-source projects from Openly Useful.">
   <meta name="twitter:image" content="https://openlyuseful.org/brand/open-source/openly-useful-open-source-open-graph-1200x630.png">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="preload" href="/design-system/fonts/AtkinsonHyperlegibleNext-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/navigation.js" defer></script>
+  <link rel="stylesheet" href="/design-system/tokens.css">
+  <link rel="stylesheet" href="/design-system/brand.css">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/open-source.css">
 </head>
-<body>
-  <a class="skip-link" href="#content">Skip to content</a>
-  <header class="site-header shell">
-    <a class="brand-signpost" href="#top" aria-label="Openly Useful Open Source home"><img class="ou-lockup ou-lockup--horizontal" src="/brand/ou-lockup-horizontal-v4.svg" alt="" width="355" height="64"><span>Open Source</span></a>
-    <nav aria-label="Primary navigation"><a href="#projects">Projects</a><a href="/design-system">Documentation</a><a href="https://github.com/openly-useful">Contribute</a><a href="#about">About</a><a href="https://openlyuseful.com">Products <span aria-hidden="true">↗</span></a></nav>
-  </header>
-  <main id="content">
-    <section class="hero shell" id="top">
-      <div class="hero-kicker"><span></span>Open-source tools for everyone</div>
-      <h1 class="hero-lockup"><span class="ou-visually-hidden">Openly Useful</span><img class="ou-lockup ou-lockup--stacked ou-lockup--display" src="/brand/ou-lockup-stacked-v4.svg" alt="" aria-hidden="true" width="8400" height="5734"></h1>
-      <p class="ou-visually-hidden">Useful things, openly made.</p>
-      <div class="hero-bottom"><p>Useful software gets better when people can inspect it, adapt it, and contribute back. Explore our open-source projects, documentation, and community work.</p><div class="hero-actions"><a class="button button-primary" href="#projects">Explore projects <span>↘</span></a><a class="button button-secondary" href="https://github.com/openly-useful">Meet us on GitHub <span>↗</span></a></div></div>
-      <div class="hero-rule" aria-hidden="true"><span>OPEN SOURCE · INSPECTABLE · PRACTICAL BY DESIGN</span></div>
-    </section>
-    <section class="library-feature shell" id="ui-refs" aria-labelledby="ui-refs-title">
-      <div class="library-copy">
-        <h2 id="ui-refs-title"><img src="/products/ui-refs/wordmark.svg" width="430" height="120" alt="UI Refs"></h2>
-        <p>Explore five original interface designs, each with its own review checklist. Step through a field journal’s onboarding or inspect the delivery options at checkout.</p>
-        <div class="library-actions">
-          <a class="button" href="https://uirefs.com/">Explore UI Refs <span aria-hidden="true">↗</span></a>
-          <a href="https://uirefs.com/?journey=journal-setup">View onboarding <span aria-hidden="true">↗</span></a>
-        </div>
+<body class="open-source">
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap mast" id="top">
+  <a class="signature" href="#top" aria-current="page" aria-label="Openly Useful Open Source home">
+    <img class="ou-lockup ou-lockup--horizontal" width="355" height="64" alt="" src="/brand/ou-lockup-horizontal-v4.svg">
+    <span>Open Source</span>
+  </a>
+  <nav aria-label="Primary">
+    <div class="wide"><a href="#projects">Projects</a><a href="/design-system">Design system</a><a href="#about">Contribute</a><a href="https://github.com/openly-useful">GitHub</a></div>
+    <a class="switch-home" href="https://openlyuseful.com">Studio <span aria-hidden="true">↗</span></a>
+    <details class="compact">
+      <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+      <div><a href="#projects">Projects</a><a href="/design-system">Design system</a><a href="#about">Contribute</a><a href="https://github.com/openly-useful">GitHub</a><a class="switch-menu" href="https://openlyuseful.com">Studio <span aria-hidden="true">↗</span></a></div>
+    </details>
+  </nav>
+</header>
+<main id="content" tabindex="-1">
+ <section class="feature wrap" id="citewire" aria-label="Featured open-source project">
+  <div class="intro">
+   <div class="identity"><a class="symbol" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/citewire/README.md" aria-label="CiteWire project guide"><img src="/products/marks/citewire.svg" width="46" height="46" alt=""></a><h1>CiteWire</h1></div>
+   <p class="claim">Keep the source <em>attached.</em></p>
+   <p class="lead">Search news and research from your AI assistant. CiteWire gives you a link to the original and a citation you can reuse.</p>
+   <div class="actions"><a class="action" href="https://citewire.org/#start">Get started <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/citewire">GitHub repo <span aria-hidden="true">↗</span></a></div>
+   <div class="subline"><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/citewire/README.md">Project guide <span aria-hidden="true">↗</span></a><span>Read-only MCP · MIT license</span></div>
+  </div>
+  <figure class="sheets" aria-label="CiteWire citation example">
+     <div class="paper-backing" aria-hidden="true"></div>
+     <div class="paper">
+      <div class="paper-label"><span>Sample citation</span><span>01</span></div>
+      <div class="slip" aria-live="polite" aria-atomic="true">
+       <div class="source">
+        <div class="wire" aria-hidden="true"></div>
+        <p>How to Read a Paper</p>
+        <small>S. Keshav · February 17, 2016</small>
+       </div>
+       <pre class="markdown"><code>[How to Read a Paper](https://svr-sk818-web.cl.cam.ac.uk/keshav/papers/07/paper-reading.pdf) · S. Keshav · 2016</code></pre>
+       <pre class="bibtex"><code>@misc{cw1,
+  title = {How to Read a Paper},
+  author = {S. Keshav},
+  year = {2016},
+  url = {https://svr-sk818-web.cl.cam.ac.uk/keshav/papers/07/paper-reading.pdf}
+}</code></pre>
       </div>
-      <img class="library-art" src="/products/ui-refs/studies.svg" alt="" width="360" height="160">
-    </section>
-    <section class="projects shell" id="projects">
-      <div class="section-heading"><p class="section-label">Selected projects</p><h2>Built to be used.<br>Made to be shared.</h2><p class="section-intro">A growing family of focused, interoperable projects. Each one earns its place by solving something real.</p></div>
-      <div class="project-list">
-        <article class="project">
-          <div class="project-number">01</div>
-          <div class="project-copy">
-            <p class="project-eyebrow">Active · Developer tools</p>
-            <h3>StatusGlance</h3>
-            <p>Check what’s ready to ship and what’s still running in one local dashboard. Readiness shows which checks passed. Runs shows work in progress. Find <a class="text-link" href="https://github.com/Openly-Useful/project-status">setup instructions and source code</a> on GitHub.</p>
-          </div>
-          <a href="https://github.com/Openly-Useful/project-status/releases/tag/v1.4.0">Get StatusGlance v1.4.0 <span>↗</span></a>
-        </article>
-        <article class="project"><div class="project-number">02</div><div class="project-copy"><p class="project-eyebrow">Active · Agent infrastructure</p><h3>Agent Workflow Swarms</h3><p>Three model-agnostic skills for recovering existing work, coordinating complex tasks, and carrying verified context across tools and sessions.</p></div><a href="https://github.com/Openly-Useful/agent-workflow-swarms">View repository <span>↗</span></a></article>
-        <article class="project"><div class="project-number">03</div><div class="project-copy"><p class="project-eyebrow">Active · Project operations</p><h3>Linear Project Skills</h3><p>Three scope-aware skills and an MCP server for bootstrapping, synchronizing, and reconciling Linear project work with evidence.</p></div><a href="https://github.com/Openly-Useful/linear-project-skills">View repository <span>↗</span></a></article>
-        <article class="project"><div class="project-number">04</div><div class="project-copy"><p class="project-eyebrow">Incubating · Operations</p><h3>Operations Pulse</h3><p>A focused operational pulse skill and MCP server for summarizing the signals that need attention without adding dashboard noise.</p></div><a href="https://github.com/Openly-Useful/operations-pulse">View repository <span>↗</span></a></article>
-        <article class="project"><div class="project-number">05</div><div class="project-copy"><p class="project-eyebrow">Active · Skill infrastructure</p><h3>Skill Feedback Engine</h3><p>A local-first feedback loop that turns agent corrections, recurring failures, and validated patterns into private, review-gated skill improvements.</p></div><a href="https://github.com/Openly-Useful/skill-feedback-engine">View repository <span>↗</span></a></article>
-        <article class="project"><div class="project-number">06</div><div class="project-copy"><p class="project-eyebrow">Active · Research tools</p><h3>CiteWire</h3><p>Attribution-first MCP infrastructure for news and research. Find papers, follow source links and export citations as BibTeX, RIS or Markdown.</p></div><a href="https://citewire.org">Visit citewire.org <span>↗</span></a></article>
-      </div>
-    </section>
-    <section class="community shell" id="about" aria-labelledby="community-title">
-      <div class="community-art"><img src="/brand/ou-monitor-bot-v3.svg" alt="" width="420" height="420" loading="lazy" decoding="async"></div>
-      <div class="community-copy"><p class="section-label">One brand, two places</p><h2 id="community-title">Pull up a chair.<br>There’s room at the screen.</h2><p>This is the open-source side of Openly Useful: shared terminals, patient help, readable notes, and the quiet confidence that you are allowed to look inside. Our products and studio work live at <a class="text-link" href="https://openlyuseful.com">OpenlyUseful.com <span aria-hidden="true">↗</span></a>.</p><div class="community-cues" aria-label="Community qualities"><span>Familiar</span><span>Inspectable</span><span>Maintained together</span></div></div>
-    </section>
-    <section class="principles-wrap" id="principles"><div class="principles shell"><div class="section-heading compact"><p class="section-label light">How we work</p><h2>Clear principles.<br>Visible practice.</h2></div><div class="principle-grid"><article class="principle"><p>01</p><h3>Open by default</h3><span>The work, the reasoning, and the path to contribute should be visible.</span></article><article class="principle"><p>02</p><h3>Useful before impressive</h3><span>We begin with real needs and favor durable utility over novelty.</span></article><article class="principle"><p>03</p><h3>Evidence over claims</h3><span>We document decisions, test outcomes, and say plainly what remains unknown.</span></article><article class="principle"><p>04</p><h3>Maintained in public</h3><span>Projects have clear ownership, documented decisions, and an honest path forward.</span></article></div></div></section>
-    <section class="open-call shell"><p class="section-label">Open invitation</p><div><h2>Good work gets better<br>when more people can enter.</h2><p>Use the tools. Question the assumptions. Open an issue. Improve the documentation. Bring a need worth solving.</p><a class="button button-primary" href="https://github.com/openly-useful">Contribute on GitHub <span>↗</span></a></div></section>
-  </main>
-  <footer><div class="shell footer-grid"><div><a href="#top" aria-label="Openly Useful Open Source home"><img class="ou-lockup ou-lockup--horizontal" src="/brand/ou-lockup-horizontal-reverse-v4.svg" alt="" width="355" height="64"></a><p>OpenlyUseful.com: Studio<br>OpenlyUseful.org: Open Source + publisher</p></div><div class="footer-links"><a href="https://www.linkedin.com/company/openlyuseful/">Openly Useful on LinkedIn <span aria-hidden="true">↗</span></a><a href="mailto:hello@openlyuseful.org">hello@openlyuseful.org</a><a href="https://openlyuseful.org/publisher">Publisher</a><a href="https://openlyuseful.org/support">Support</a><a href="https://openlyuseful.org/legal/privacy">Privacy</a><a href="https://openlyuseful.org/legal/terms">Terms</a><a href="https://openlyuseful.org/security">Security</a><a href="https://github.com/openly-useful">GitHub <span aria-hidden="true">↗</span></a><a href="https://openlyuseful.com">Studio <span aria-hidden="true">↗</span></a></div><p class="copyright">© 2026 Openly Useful<br>Openly Useful LLC</p></div></footer>
+      <div class="source-line"><a class="jump" href="https://svr-sk818-web.cl.cam.ac.uk/keshav/papers/07/paper-reading.pdf">Read paper (PDF) <span aria-hidden="true">↗</span></a><span class="folio" aria-hidden="true"></span></div>
+     </div>
+     <figcaption><div class="choices" role="radiogroup" aria-label="Citation format"><label><input type="radio" name="format" value="source" checked><span>Paper</span></label><label><input type="radio" name="format" value="markdown"><span>Markdown</span></label><label><input type="radio" name="format" value="bibtex"><span>BibTeX</span></label></div></figcaption>
+    </figure>
+ </section>
+ <nav class="directory wrap" aria-label="Browse by category">
+  <a href="#projects">Projects</a><a href="#packages">Packages</a><a href="#ui-refs">Design</a>
+ </nav>
+ <section class="catalog wrap" id="projects" tabindex="-1">
+ <div class="rule"><h2>Open-source projects</h2><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/README.md">All project guides <span aria-hidden="true">↗</span></a></div>
+  <article class="project">
+    <a class="mark" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/statusglance/README.md" aria-label="StatusGlance project guide"><img loading="lazy" decoding="async" src="/products/marks/statusglance.png" width="52" height="52" alt=""></a>
+    <div><h3>StatusGlance</h3><p>Check milestones in Readiness and see active sessions in Runs on your Mac.</p></div>
+    <div class="row-actions"><a class="jump visit" href="https://github.com/Openly-Useful/project-status/releases/tag/v1.4.0" aria-label="Get v1.4.0 for StatusGlance">Get v1.4.0 <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/project-status" aria-label="Code for StatusGlance">Code <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/statusglance/README.md" aria-label="Guide for StatusGlance">Guide <span aria-hidden="true">↗</span></a></div>
+  </article>
+  <article class="project">
+    <a class="mark" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/agent-workflow-swarms/README.md" aria-label="Agent Workflow Swarms project guide"><img loading="lazy" decoding="async" src="/products/marks/agent-workflow-swarms.png" width="52" height="52" alt=""></a>
+    <div><h3>Agent Workflow Swarms</h3><p>Split work between agents and pick up an interrupted session.</p></div>
+    <div class="row-actions"><a class="jump visit" href="https://github.com/Openly-Useful/agent-workflow-swarms" aria-label="Code for Agent Workflow Swarms">Code <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/agent-workflow-swarms/README.md" aria-label="Guide for Agent Workflow Swarms">Guide <span aria-hidden="true">↗</span></a></div>
+  </article>
+  <article class="project">
+    <a class="mark" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/local-command-center/README.md" aria-label="Local Command Center project guide"><img loading="lazy" decoding="async" src="/products/marks/local-command-center.png" width="52" height="52" alt=""></a>
+    <div><h3>Local Command Center</h3><p>Find a past Codex or Claude session by project on your Mac.</p></div>
+    <div class="row-actions"><a class="jump visit" href="https://github.com/Openly-Useful/local-command-center" aria-label="Code for Local Command Center">Code <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/local-command-center/README.md" aria-label="Guide for Local Command Center">Guide <span aria-hidden="true">↗</span></a></div>
+  </article>
+  <article class="project">
+    <a class="mark" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/operations-pulse/README.md" aria-label="Operations Pulse project guide"><img loading="lazy" decoding="async" src="/products/marks/operations-pulse.png" width="52" height="52" alt=""></a>
+    <div><h3>Operations Pulse</h3><p>Run recurring checks locally and keep the evidence with each ticket.</p></div>
+    <div class="row-actions"><a class="jump visit" href="https://github.com/Openly-Useful/operations-pulse" aria-label="Code for Operations Pulse">Code <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/operations-pulse/README.md" aria-label="Guide for Operations Pulse">Guide <span aria-hidden="true">↗</span></a></div>
+  </article>
+</section>
+ <section class="catalog wrap" id="packages" tabindex="-1">
+ <div class="rule"><h2>Developer packages</h2><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/developer-packages/README.md">Package guides <span aria-hidden="true">↗</span></a></div>
+  <article class="project">
+    <a class="mark" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/linear-project-skills/README.md" aria-label="Linear Project Skills project guide"><img loading="lazy" decoding="async" src="/products/marks/linear-project-skills.png" width="52" height="52" alt=""></a>
+    <div><h3>Linear Project Skills</h3><p>Set up a Linear project or reconcile it with work that already shipped.</p></div>
+    <div class="row-actions"><a class="jump visit" href="https://github.com/Openly-Useful/linear-project-skills" aria-label="Code for Linear Project Skills">Code <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/linear-project-skills/README.md" aria-label="Guide for Linear Project Skills">Guide <span aria-hidden="true">↗</span></a></div>
+  </article>
+  <article class="project">
+    <a class="mark" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/skill-feedback-engine/README.md" aria-label="Skill Feedback Engine project guide"><img loading="lazy" decoding="async" src="/products/marks/skill-feedback-engine.png" width="52" height="52" alt=""></a>
+    <div><h3>Skill Feedback Engine</h3><p>Review changes to reusable instructions based on repeated corrections.</p></div>
+    <div class="row-actions"><a class="jump visit" href="https://github.com/Openly-Useful/skill-feedback-engine" aria-label="Code for Skill Feedback Engine">Code <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/skill-feedback-engine/README.md" aria-label="Guide for Skill Feedback Engine">Guide <span aria-hidden="true">↗</span></a></div>
+  </article>
+  <article class="project">
+    <a class="mark" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/distribution-control/README.md" aria-label="Distribution Control project guide"><img loading="lazy" decoding="async" src="/products/marks/distribution-control.png" width="52" height="52" alt=""></a>
+    <div><h3>Distribution Control</h3><p>Prepare a skill or MCP tool for submission to a registry.</p></div>
+    <div class="row-actions"><a class="jump visit" href="https://github.com/Openly-Useful/distribution-control" aria-label="Code for Distribution Control">Code <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/distribution-control/README.md" aria-label="Guide for Distribution Control">Guide <span aria-hidden="true">↗</span></a></div>
+  </article>
+</section>
+ <section class="catalog wrap" id="ui-refs" tabindex="-1"><div class="rule"><h2>Design resources</h2><a class="jump" href="/design-system">Design system <span aria-hidden="true">↗</span></a></div>
+   <article class="project">
+    <a class="mark" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/ui-refs/README.md" aria-label="UI Refs project guide"><img loading="lazy" decoding="async" src="/products/marks/ui-refs.png" width="52" height="52" alt=""></a>
+    <div><h3>UI Refs</h3><p>Explore original interface studies and follow each step in a mobile or web flow.</p></div>
+    <div class="row-actions"><a class="jump visit" href="https://uirefs.com/">UI Refs <span aria-hidden="true">↗</span></a><a class="jump" href="https://uirefs.com/?journey=journal-setup" aria-label="Onboarding for UI Refs">Onboarding <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/ui-refs/README.md" aria-label="Guide for UI Refs">Guide <span aria-hidden="true">↗</span></a></div>
+  </article></section>
+ <section class="about wrap" id="about" tabindex="-1">
+ <div><h2>Contribute on GitHub</h2>
+ <p id="principles">Found a bug? Open an issue in the project’s repository with the steps to reproduce it. For a fix or a change to the docs, send a pull request.</p>
+ <div class="actions"><a class="jump" href="https://github.com/openly-useful">Browse repositories <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/citewire/blob/main/docs/product-guide.md">CiteWire docs <span aria-hidden="true">↗</span></a><a class="jump" href="https://citewire.org">Visit CiteWire <span aria-hidden="true">↗</span></a></div></div>
+ <img class="helper" src="/brand/ou-monitor-bot-v3.svg" alt="" width="140" height="140" loading="lazy"></section>
+</main>
+<footer>
+ <div class="wrap foot">
+  <div class="colophon"><a href="#top" aria-label="Openly Useful home"><img class="ou-lockup ou-lockup--horizontal" width="355" height="64" alt="" src="/brand/ou-lockup-horizontal-reverse-v4.svg"></a>
+   <p>© 2026 Openly Useful LLC</p></div>
+  <div class="family"><a href="https://openlyuseful.com">Studio</a>
+   <a href="https://openlyuseful.org">Open Source</a>
+   <a href="mailto:hello@openlyuseful.org">hello@openlyuseful.org</a></div>
+  <div class="social"><a class="jump" href="https://github.com/openly-useful">GitHub <span aria-hidden="true">↗</span></a><a class="jump" href="https://www.linkedin.com/company/openlyuseful/">LinkedIn <span aria-hidden="true">↗</span></a><a class="jump" href="/design-system">Design system <span aria-hidden="true">↗</span></a></div>
+  <div class="policies"><div><a href="https://openlyuseful.org/publisher">Publisher</a><a href="https://openlyuseful.org/support">Support</a></div><div><a href="https://openlyuseful.org/legal/privacy">Privacy</a><a href="https://openlyuseful.org/legal/terms">Terms</a><a href="https://openlyuseful.org/security">Security</a></div></div>
+ </div>
+</footer>
 </body>
 </html>

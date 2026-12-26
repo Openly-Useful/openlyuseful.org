@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Openly Useful Studio — Practical software, thoughtfully made.</title>
+  <title>Openly Useful Studio — Gloat, UI Refs and Cairvio</title>
   <meta name="description" content="The game ends. Your league doesn’t. Explore a sample fantasy league in Gloat, from this week’s matchups to the all-time records and group chat.">
   <link rel="canonical" href="https://openlyuseful.com">
   <link rel="icon" href="/brand/ou-profile-mark-v1.svg" type="image/svg+xml" sizes="any">
@@ -22,80 +22,93 @@
   <meta name="twitter:title" content="Gloat by Openly Useful">
   <meta name="twitter:description" content="The game ends. Your league doesn’t. Explore a sample fantasy league in Gloat, from this week’s matchups to the all-time records and group chat.">
   <meta name="twitter:image" content="https://openlyuseful.com/brand/studio/openly-useful-studio-open-graph-1200x630.png">
+  <link rel="preload" href="/design-system/fonts/AtkinsonHyperlegibleNext-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/navigation.js" defer></script>
+  <link rel="stylesheet" href="/design-system/tokens.css">
+  <link rel="stylesheet" href="/design-system/brand.css">
+  <link rel="stylesheet" href="/home.css">
   <link rel="stylesheet" href="/studio.css">
 </head>
-<body class="studio-page">
-  <a class="studio-skip-link" href="#content">Skip to content</a>
-  <header class="studio-header studio-shell">
-    <a class="studio-brand" href="#top" aria-label="Openly Useful Studio home"><img class="ou-lockup ou-lockup--horizontal" src="/brand/ou-lockup-horizontal-reverse-v4.svg" alt="" width="355" height="64"><span>Studio</span></a>
-    <nav class="studio-nav" aria-label="Primary navigation"><a href="#work">Gloat</a><a href="#capabilities">Capabilities</a><a href="#about">About</a><a href="mailto:hello@openlyuseful.org?subject=STUDIO">Contact</a><a href="https://openlyuseful.org">Open Source <span aria-hidden="true">↗</span></a></nav>
-  </header>
-  <main id="content">
-    <section class="studio-hero studio-shell" id="top">
-      <div class="studio-feature">
-        <div class="studio-intro">
-          <p class="studio-eyebrow"><span aria-hidden="true"></span>Openly Useful’s flagship product</p>
-          <h1>Gloat</h1>
-          <p class="studio-summary">The game ends. Your league doesn’t.</p>
-          <div class="studio-actions">
-            <a class="studio-button studio-button-light" href="https://gloatroom.com/demo?utm_source=openlyuseful&amp;utm_medium=referral&amp;utm_campaign=commissioners">Explore a sample league <span aria-hidden="true">↗</span></a>
-            <a class="studio-button" href="#gloat">Inside Gloat <span aria-hidden="true">↘</span></a>
-          </div>
-        </div>
-        <div class="studio-play" aria-hidden="true">
-          <svg viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <g opacity=".35">
-              <circle cx="250" cy="250" r="211" stroke-dasharray="1 9"/>
-              <circle cx="250" cy="250" r="182"/>
-              <path d="M18 250h464M250 18v464" stroke-dasharray="6 12"/>
-            </g>
-            <g stroke-width="4">
-              <path d="M45 125l19 19m-19 0 19-19M409 334l19 19m-19 0 19-19"/>
-              <circle cx="71" cy="363" r="12"/>
-              <circle cx="418" cy="95" r="12"/>
-              <path d="M75 333Q93 201 210 254T463 168" stroke-dasharray="8 12"/>
-              <path d="M443 172l22-10 6 24" stroke-linejoin="round"/>
-            </g>
-          </svg>
-          <img src="https://gloatroom.com/assets/mascot/animation-frames/idle.png" alt="" width="512" height="512" referrerpolicy="no-referrer" fetchpriority="high">
-        </div>
+<body class="studio">
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap mast" id="top">
+  <a class="signature" href="#top" aria-current="page" aria-label="Openly Useful Studio home">
+    <img class="ou-lockup ou-lockup--horizontal" width="355" height="64" alt="" src="/brand/ou-lockup-horizontal-reverse-v4.svg">
+    <span>Studio</span>
+  </a>
+  <nav aria-label="Primary">
+    <div class="wide"><a href="#work">Products</a><a href="#about">About</a><a href="mailto:hello@openlyuseful.org?subject=STUDIO">Contact</a></div>
+    <a class="switch-home" href="https://openlyuseful.org">Open Source <span aria-hidden="true">↗</span></a>
+    <details class="compact">
+      <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+      <div><a href="#work">Products</a><a href="#about">About</a><a href="mailto:hello@openlyuseful.org?subject=STUDIO">Contact</a><a class="switch-menu" href="https://openlyuseful.org">Open Source <span aria-hidden="true">↗</span></a></div>
+    </details>
+  </nav>
+</header>
+<main id="content" tabindex="-1">
+ <section class="feature wrap" id="gloat" aria-label="Flagship product">
+  <div class="intro">
+   <div class="identity"><a class="symbol" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/gloat/README.md" aria-label="Gloat project guide"><img src="/products/marks/gloat.svg" width="46" height="46" alt=""></a><h1>Gloat</h1></div>
+   <p class="claim">The game ends. Your league doesn’t.</p>
+   <p class="lead">Every fantasy league has someone who remembers the score a little differently. Gloat keeps the group chat, scores and record book in one Room.</p>
+   <div class="actions"><a class="action studio-button-light" href="https://gloatroom.com/demo?utm_source=openlyuseful&amp;utm_medium=referral&amp;utm_campaign=commissioners">Try a sample league <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/gloat/README.md">Project guide <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <figure class="machine" aria-label="Gloat sample league scoreboard">
+     <div class="board">
+      <div class="panel-head"><i></i><span>Sample league</span><b>Final</b><i></i></div>
+      <div class="flaps" aria-hidden="true"><img alt="" src="/products/marks/board.svg" width="1500" height="500"></div>
+      <div class="result" aria-live="polite" aria-atomic="true">
+       <div class="last"><div>Dana <strong>142.6</strong></div><span>vs</span><div>Alex <strong>89.0</strong></div></div>
+       <div class="record"><div>Sam <span>vs</span> Marcus</div><strong>+96.3 pts</strong></div>
       </div>
-      <p class="studio-ticker"><span>The Board</span> <span>The Room</span> <span>Record Book</span></p>
-    </section>
-
-    <section class="studio-work" id="work">
-      <div class="studio-shell" id="gloat">
-        <div class="studio-section-head">
-          <p class="studio-label">Sample league</p>
-          <h2>Biggest loss ever?</h2>
-          <a class="studio-project-link" href="https://gloat.one">Visit Gloat <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="studio-project">
-          <p class="studio-label">Fantasy sports</p>
-          <p>Alex lost by 53.6 points. His kicker outscored his quarterback. Open the Room for the fallout, then check the Record Book to see who lost by even more.</p>
-          <p>Openly Useful now runs Gloat following a transfer of operations from Karaya Group. Karaya continues its independent IT advisory work.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="studio-capabilities studio-shell" id="capabilities">
-      <div class="studio-section-head studio-section-head-light"><p class="studio-label">Capabilities</p><h2>Practical software.<br>Thoughtfully made.</h2><p>Openly Useful is an independent software studio. We design, build and run our own products.</p></div>
-      <div class="studio-capability-grid">
-        <article><p>01</p><h3>Product direction</h3><span>Framing the opportunity, defining the product, and finding the smallest honest version worth making.</span></article>
-        <article><p>02</p><h3>Experience design</h3><span>Identity, interface, language, and systems that make complex work feel clear and coherent.</span></article>
-        <article><p>03</p><h3>Software delivery</h3><span>Building dependable web products with the technical foundation to keep evolving after launch.</span></article>
-      </div>
-    </section>
-
-    <section class="studio-about studio-shell" id="about">
-      <p class="studio-label">One studio, two places</p>
-      <div><h2>Some work becomes a product.<br>Some is better shared openly.</h2><p>Our products and partnerships live here at <strong>OpenlyUseful.com</strong>. Find our open-source projects, documentation and ways to contribute at <a href="https://openlyuseful.org"><strong>OpenlyUseful.org</strong> <span aria-hidden="true">↗</span></a>.</p></div>
-    </section>
-
-    <section class="studio-contact">
-      <div class="studio-shell"><p class="studio-label">Have something useful in mind?</p><h2>Let’s give it<br>a clear shape.</h2><a class="studio-button studio-button-dark" href="mailto:hello@openlyuseful.org?subject=STUDIO">hello@openlyuseful.org <span aria-hidden="true">↗</span></a></div>
-    </section>
-  </main>
-  <footer class="studio-footer"><div class="studio-shell studio-footer-grid"><div><a href="#top" aria-label="Openly Useful Studio home"><img class="ou-lockup ou-lockup--horizontal" src="/brand/ou-lockup-horizontal-reverse-v4.svg" alt="" width="355" height="64"></a><p>OpenlyUseful.com: Studio<br>OpenlyUseful.org: Open Source + publisher</p></div><div class="studio-footer-links"><a href="https://www.linkedin.com/company/openlyuseful/">Openly Useful on LinkedIn <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/company/gloat/">Gloat on LinkedIn <span aria-hidden="true">↗</span></a><a href="mailto:hello@openlyuseful.org?subject=STUDIO">hello@openlyuseful.org</a><a href="https://openlyuseful.org/publisher">Publisher <span aria-hidden="true">↗</span></a><a href="https://openlyuseful.org/support">Support <span aria-hidden="true">↗</span></a><a href="https://openlyuseful.org/legal/privacy">Privacy <span aria-hidden="true">↗</span></a><a href="https://openlyuseful.org/legal/terms">Terms <span aria-hidden="true">↗</span></a><a href="https://openlyuseful.org/security">Security <span aria-hidden="true">↗</span></a><a href="https://openlyuseful.org">Open Source <span aria-hidden="true">↗</span></a></div><p class="studio-copyright">© 2026 Openly Useful<br>Openly Useful LLC</p></div></footer>
+      <div class="bezel"><i></i><span></span><i></i></div>
+     </div>
+     <figcaption>
+      <div class="choices" role="radiogroup" aria-label="Sample league view"><label><input type="radio" name="view" value="score" checked><span>Matchup</span></label><label><input type="radio" name="view" value="record"><span>Record book</span></label></div>
+      <p class="last">Alex lost by 53.6. Worst loss in league history?</p><p class="record">Nope. Marcus lost by 96.3 in Week 9 of 2025.</p>
+     </figcaption>
+    </figure>
+ </section>
+ <section class="story wrap"><h2>Inside Gloat</h2>
+  <p>Follow this week’s matchups, look up past champions and settle the argument right in the league chat.</p>
+  <a class="jump" href="https://gloat.one">Visit Gloat <span aria-hidden="true">↗</span></a>
+ </section>
+ <section class="catalog wrap" id="work" tabindex="-1">
+ <div class="rule"><h2>More from the studio</h2><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/README.md">All project guides <span aria-hidden="true">↗</span></a></div>
+  <article class="project">
+    <a class="mark" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/ui-refs/README.md" aria-label="UI Refs project guide"><img loading="lazy" decoding="async" src="/products/marks/ui-refs.png" width="52" height="52" alt=""></a>
+    <div><h3>UI Refs</h3><p>Follow a complete onboarding flow or search for the exact words on a button.</p></div>
+    <div class="row-actions"><a class="jump visit" href="https://uirefs.com/">Explore UI Refs <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/ui-refs/README.md" aria-label="Guide for UI Refs">Guide <span aria-hidden="true">↗</span></a></div>
+  </article>
+  <article class="project">
+    <a class="mark mark-cairvio" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/cairvio/README.md" aria-label="Cairvio project guide"><img loading="lazy" decoding="async" src="/products/marks/cairvio.png" width="52" height="52" alt=""></a>
+    <div><h3>Cairvio</h3><p>Check fiber routes, power records and permits for a U.S. address.</p></div>
+    <div class="row-actions"><a class="jump visit" href="https://cairvio.com/">Visit Cairvio <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/cairvio/README.md" aria-label="Guide for Cairvio">Guide <span aria-hidden="true">↗</span></a></div>
+  </article>
+  <article class="project">
+    <a class="mark" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/citewire/README.md" aria-label="CiteWire project guide"><img loading="lazy" decoding="async" src="/products/marks/citewire.svg" width="52" height="52" alt=""></a>
+    <div><h3>CiteWire</h3><p>Search news and research with a link back to the original source.</p></div>
+    <div class="row-actions"><a class="jump visit" href="https://openlyuseful.org">Explore CiteWire <span aria-hidden="true">↗</span></a><a class="jump" href="https://github.com/Openly-Useful/.github/blob/main/initiatives/citewire/README.md" aria-label="Guide for CiteWire">Guide <span aria-hidden="true">↗</span></a></div>
+  </article>
+</section>
+ <section class="about wrap" id="about" tabindex="-1">
+  <h2>About Openly Useful</h2>
+  <div id="capabilities">
+   <p>We’re an independent studio. We design, build and run Gloat, our flagship product.</p>
+   <p>We also make UI Refs for designers, Cairvio for site research and CiteWire for tracing a story back to its source.</p>
+   <div class="actions"><a class="jump" href="mailto:hello@openlyuseful.org?subject=STUDIO">Contact the studio <span aria-hidden="true">↗</span></a><a class="jump" href="#gloat">Back to Gloat <span aria-hidden="true">↑</span></a></div></div>
+ </section>
+</main>
+<footer>
+ <div class="wrap foot">
+  <div class="colophon"><a href="#top" aria-label="Openly Useful home"><img class="ou-lockup ou-lockup--horizontal" width="355" height="64" alt="" src="/brand/ou-lockup-horizontal-reverse-v4.svg"></a>
+   <p>© 2026 Openly Useful LLC</p></div>
+  <div class="family"><a href="https://openlyuseful.com">Studio</a>
+   <a href="https://openlyuseful.org">Open Source</a>
+   <a href="mailto:hello@openlyuseful.org?subject=STUDIO">hello@openlyuseful.org</a></div>
+  <div class="social"><a class="jump" href="https://github.com/openly-useful">GitHub <span aria-hidden="true">↗</span></a><a class="jump" href="https://www.linkedin.com/company/openlyuseful/">LinkedIn <span aria-hidden="true">↗</span></a><a class="jump" href="https://www.linkedin.com/company/gloat/">Gloat on LinkedIn <span aria-hidden="true">↗</span></a></div>
+  <div class="policies"><div><a href="https://openlyuseful.org/publisher">Publisher</a><a href="https://openlyuseful.org/support">Support</a></div><div><a href="https://openlyuseful.org/legal/privacy">Privacy</a><a href="https://openlyuseful.org/legal/terms">Terms</a><a href="https://openlyuseful.org/security">Security</a></div></div>
+ </div>
+</footer>
 </body>
 </html>

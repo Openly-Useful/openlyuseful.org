@@ -133,6 +133,8 @@ def assert_profile_raster(path: Path, expected_size: int) -> None:
 
 def main() -> None:
     validate_brand_geometry()
+    from validate_homepages import main as validate_homepages
+    validate_homepages()
     validate_brand_system()
     validate_brand_exports()
     required = [
@@ -234,7 +236,7 @@ def main() -> None:
     assert "https://openlyuseful.com" in parser.links
     assert "/design-system" in parser.links
     assert "/brand/ou-lockup-horizontal-v4.svg" in html
-    assert "/brand/ou-lockup-stacked-v4.svg" in html
+    assert "/brand/ou-lockup-stacked-v4.svg" not in html
     assert "/brand/ou-profile-mark-v1.svg" in html
     assert "/apple-touch-icon-v1.png" in html
     assert "/site.webmanifest" in html
@@ -246,16 +248,16 @@ def main() -> None:
     studio_html = (ROOT / "studio.html").read_text(encoding="utf-8")
     studio_parser = LandingPageParser()
     studio_parser.feed(studio_html)
-    assert studio_parser.title == "Openly Useful Studio — Practical software, thoughtfully made."
-    assert "Practical software." in studio_html
-    assert "Thoughtfully made." in studio_html
+    assert studio_parser.title == "Openly Useful Studio — Gloat, UI Refs and Cairvio"
+    assert "independent studio" in studio_html and "CiteWire" in studio_html
     assert {"top", "work", "gloat", "capabilities", "about"}.issubset(studio_parser.ids)
     assert "https://openlyuseful.org" in studio_parser.links
     assert "<h1>Gloat</h1>" in studio_html
     assert "flagship product" in studio_html.lower()
     assert "https://gloat.one" in studio_parser.links
     assert "#gloat" in studio_parser.links
-    assert "transfer of operations from Karaya Group" in studio_html
+    assert "Karaya" not in studio_html
+    assert "transfer of operations from Karaya Group" in (ROOT / "publisher/index.html").read_text(encoding="utf-8")
     assert studio_parser.primary_actions == [
         "https://gloatroom.com/demo?utm_source=openlyuseful&utm_medium=referral&utm_campaign=commissioners"
     ]
@@ -285,8 +287,13 @@ def main() -> None:
         "brand/media-kit.html": (ROOT / "brand/media-kit.html").read_text(encoding="utf-8"),
     }
     for name, public_html in public_footer_files.items():
-        assert "OpenlyUseful.com: Studio" in public_html, name
-        assert "OpenlyUseful.org: Open Source + publisher" in public_html, name
+        if name in {"studio.html", "open-source.html"}:
+            footer = public_html.split("<footer>", 1)[1]
+            assert 'href="https://openlyuseful.com">Studio</a>' in footer, name
+            assert 'href="https://openlyuseful.org">Open Source</a>' in footer, name
+        else:
+            assert "OpenlyUseful.com: Studio" in public_html, name
+            assert "OpenlyUseful.org: Open Source + publisher" in public_html, name
         assert "Openly Useful LLC" in public_html, name
         footer_parser = LandingPageParser()
         footer_parser.feed(public_html)
