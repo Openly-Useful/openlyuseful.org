@@ -256,7 +256,9 @@ def main() -> None:
     assert "https://gloat.one" in studio_parser.links
     assert "#gloat" in studio_parser.links
     assert "transfer of operations from Karaya Group" in studio_html
-    assert studio_parser.primary_actions == ["https://gloatroom.com/demo"]
+    assert studio_parser.primary_actions == [
+        "https://gloatroom.com/demo?utm_source=openlyuseful&utm_medium=referral&utm_campaign=commissioners"
+    ]
     assert "The game ends. Your league doesn’t." in studio_parser.public_text
     assert all("gloatroom" not in text.lower() for text in studio_parser.public_text)
     assert "https://www.linkedin.com/company/gloat/" in studio_parser.links
